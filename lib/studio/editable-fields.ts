@@ -73,6 +73,9 @@ export const EDITABLE_FIELDS: Record<EditableStage, FieldSpec[]> = {
     text('items[].conditions.items[].text'),
     line('items[].conditions.length'),
     line('items[].conditions.format'),
+    // 초과 응답 규칙(C-08, 2026-11-25) — 문제지·원장 화면·AI 채점 입력에 그대로 쓰인다. 조건 글만 고치면 이 줄과 어긋나므로 칸으로 둔다.
+    // 규칙이 없는(null) 문항에서는 칸이 되지 않는다(새로 붙이려면 JSON 편집)
+    line('items[].conditions.overflow_rule'),
     line('items[].rubric.criteria[].name'),
     pick('items[].rubric.criteria[].competency', COMPETENCIES),
     text('items[].rubric.criteria[].scale[].descriptor'),

@@ -619,6 +619,7 @@ export const app = {
           'items[].conditions.items[].text': (ix: number[]) => `조건 ${nth(ix[1])}`,
           'items[].conditions.length': () => '분량',
           'items[].conditions.format': () => '형식',
+          'items[].conditions.overflow_rule': () => '초과 응답',
           'items[].rubric.criteria[].name': (ix: number[]) => `채점 요소 ${nth(ix[1])} 이름`,
           'items[].rubric.criteria[].competency': (ix: number[]) => `채점 요소 ${nth(ix[1])} 역량`,
           'items[].rubric.criteria[].scale[].descriptor': (ix: number[], p: FieldParent) => `채점 요소 ${nth(ix[1])} · ${String(p.points ?? '')}점 기준`,

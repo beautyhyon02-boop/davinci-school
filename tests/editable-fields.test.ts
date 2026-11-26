@@ -17,6 +17,8 @@ const tweak = (v: string) => (v.length >= 4 ? `고침${v.slice(2)}` : v === '고
 const ENGLISH_ONLY = (pattern: string) => pattern.startsWith('translations.')
 /** 영어 세트의 목표 문법 칸(S-영-10·13, 2026-11-14) — 한국어 시연 fixture 에는 없다(tests/language-forms.test.ts 가 따로 본다). */
 const LANGUAGE_FORM_ONLY = (pattern: string) => pattern.startsWith('language_forms[]') || pattern.endsWith('.language_form')
+/** 없을 수 있는(null) 칸 — 초과 응답 규칙(C-08)은 과학 시연 fixture 의 두 문항 모두 null 이다(아래 helpers 가 따로 본다). */
+const NULLABLE_ONLY = (pattern: string) => pattern === 'items[].conditions.overflow_rule'
 /** 고르기 칸(역량 꼬리표)은 글을 고치지 않고 다른 값을 고른다. */
 const tweakField = (f: { value: string; options?: readonly string[] }) => (f.options ? f.options.find((o) => o !== f.value)! : tweak(f.value))
 
@@ -27,7 +29,7 @@ for (const set of SETS) describe(`editable fields on the ${set.subject} fixtures
     it(`stage ${stage}: every pattern resolves to at least one field and each field reads its own value`, () => {
       const fields = expandFields(stage, output)
       const patterns = new Set(fields.map((f) => f.pattern))
-      expect(EDITABLE_FIELDS[stage].map((s) => s.pattern).filter((p) => !patterns.has(p) && !ENGLISH_ONLY(p) && !LANGUAGE_FORM_ONLY(p))).toEqual([])
+      expect(EDITABLE_FIELDS[stage].map((s) => s.pattern).filter((p) => !patterns.has(p) && !ENGLISH_ONLY(p) && !LANGUAGE_FORM_ONLY(p) && !NULLABLE_ONLY(p))).toEqual([])
       for (const f of fields) {
         const v = f.path.reduce<unknown>((o, k) => (o as Record<string | number, unknown>)[k], output)
         // 고르기 칸·선택 칸(답 조건)은 키가 없어도 빈 칸('')으로 나온다
@@ -147,6 +149,27 @@ describe('helpers', () => {
     const oldFields = expandFields(2, old)
     expect(oldFields.some((f) => ['standards[].reason_note', 'prerequisites[]', 'criteria_draft[]'].includes(f.pattern))).toBe(false)
     expect(oldFields.some((f) => f.pattern === 'scope_note')).toBe(true)
+  })
+
+  // 초과 응답 규칙(C-08 overflow_rule — 2026-11-25): 문제지·원장 화면·AI 채점에 그대로 쓰이는 문장인데 칸이 아니어서, 조건 글만 고치면
+  // 두 곳이 어긋났다(도서관 영어 v2 논술형 "앞의 네 가지만" ↔ "앞의 세 가지만"). 없는(null) 문항에서는 칸이 되지 않는다
+  it('stage 5: overflow_rule is a field where it is a sentence (with a label); a null rule gets no field', () => {
+    const PATTERN = 'items[].conditions.overflow_rule'
+    const s5 = fx('stage5-generate')
+    const fields = expandFields(5, s5)
+    const rules = fields.filter((f) => f.pattern === PATTERN)
+    expect(rules.map((f) => f.id)).toEqual(['items.1.conditions.overflow_rule'])
+    expect(rules[0].value).toBe(s5.items[1].conditions.overflow_rule)
+    expect(rules[0].group.key).toBe('items.1')
+    expect(copy.labels[PATTERN]([1], rules[0].parent)).toBe('초과 응답')
+    // 분량·형식 바로 뒤에 놓인다(같은 조건 상자의 줄들)
+    const ids = fields.map((f) => f.id)
+    expect(ids.indexOf('items.1.conditions.overflow_rule')).toBe(ids.indexOf('items.1.conditions.format') + 1)
+    const next = applyFieldEdits(s5, fields, { [rules[0].id]: '줄일 일회용품을 두 가지 넘게 쓰면 앞의 두 가지만 채점한다.' })
+    expect(next.items[1].conditions.overflow_rule).toBe('줄일 일회용품을 두 가지 넘게 쓰면 앞의 두 가지만 채점한다.')
+    expect(next.items[0].conditions.overflow_rule).toBeNull()
+    expect(validateEdited(5, next, fields)).toBeNull()
+    expect(expandFields(5, fx('stage5-generate-과학')).some((f) => f.pattern === PATTERN)).toBe(false)
   })
 
   it('validateEdited points at the field whose sentence broke the schema', () => {
