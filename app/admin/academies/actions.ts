@@ -114,6 +114,29 @@ export async function setAcademyPlan(
   return { saved: true }
 }
 
+/**
+ * 학원 이름 바꾸기(대표 2026-11-27). 본사만. 이름만 고친다 — 원 코드(학생 아이디의 앞머리)·상품·계정은 건드리지 않는다.
+ * 이름은 리포트·안내장·지도가 그때그때 읽으므로 다음 요청부터 바뀐다.
+ */
+export async function renameAcademy(
+  academyId: string,
+  _prev: { error?: string; saved?: boolean } | undefined,
+  formData: FormData,
+) {
+  await assertAdmin()
+  const name = String(formData.get('name') ?? '').trim()
+  if (!name) return { error: copy.errors.nameRequired }
+  if (name.length > 60) return { error: copy.rename.tooLong }
+  const supabase = await createClient()
+  const { error } = await supabase.from('academies').update({ name }).eq('id', academyId)
+  if (error) return { error: copy.rename.failed }
+  revalidatePath(`/admin/academies/${academyId}`)
+  revalidatePath('/admin/academies')
+  revalidatePath('/')
+  revalidatePath('/franchise')
+  return { saved: true }
+}
+
 /** 지도 정보 바꾸기(대표 2026-10-25): 시·도·홈페이지·지도 표시. 본사만. 홈·가맹 안내의 지도가 다음 요청부터 바뀐다. */
 export async function setAcademyMapInfo(
   academyId: string,

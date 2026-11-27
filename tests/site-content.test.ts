@@ -124,6 +124,8 @@ describe('site content', () => {
     expect(app.adminAcademies.teacherAccount.reissue.notice).toBeTruthy()
     expect(app.adminAcademies.teacherAccount.reissue.notFound).toBeTruthy()
     expect(app.adminAcademies.teacherAccount.reissue.failed).toBeTruthy()
+    // 학원 이름 바꾸기(대표 2026-11-27)
+    for (const k of ['heading', 'label', 'hint', 'submit', 'saved', 'tooLong', 'failed'] as const) expect(app.adminAcademies.rename[k]).toBeTruthy()
     expect(app.adminAcademies.detailMeta.studentCapacity(100)).toContain('100')
     expect(app.adminAcademies.detailMeta.monthlyGradingLimit(300)).toContain('300')
     expect(app.adminAcademies.errors.codeInvalid).toBeTruthy()
