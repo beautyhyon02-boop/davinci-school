@@ -9,7 +9,9 @@ import { isManualGrading } from '@/lib/classroom/manual'
 
 const copy = app.classroom.review
 
-export type ReviewItem = { itemNo: number; label: string; points: number; answer: AnswerRow | null; grading: GradingRow | null; prev?: { score: number | null } }
+/** 문항 보기(대표 2026-11-26): 문두와 조건 문장·분량·형식·초과 응답 규칙 — 원장이 답안을 보며 무엇을 물었는지 바로 확인한다. */
+export type ItemPrompt = { stem: string; conditions: { items: { no: number; text: string }[]; length: string; format: string; overflow_rule?: string | null } }
+export type ReviewItem = { itemNo: number; label: string; points: number; answer: AnswerRow | null; grading: GradingRow | null; prev?: { score: number | null }; prompt?: ItemPrompt }
 
 function statusOf(it: ReviewItem): keyof typeof copy.status {
   if (!it.answer?.submitted_at) return 'none'
@@ -73,6 +75,19 @@ export function ReviewCard({ item }: { item: ReviewItem }) {
         {g?.status === 'confirmed' && <span className="text-sm text-ink-500">{g.final_score}/{item.points}</span>}
         {item.prev && g?.final_score != null && item.prev.score != null && <span className="text-sm text-ink-500">{copy.compare(item.prev.score, g.final_score)}</span>}
       </button>
+      {/* 문항 보기: 학생 답안 위에, 한 줄에 하나씩(문두 → 조건 → 분량 → 형식 → 초과 응답). 없는 줄은 그리지 않는다 */}
+      {open && item.answer && item.prompt && (
+        <div className="mt-4 rounded-xl bg-lavender-100/40 p-3 text-sm">
+          <p className="font-semibold text-ink-500">{copy.itemPrompt.heading}</p>
+          <p className="mt-1 whitespace-pre-wrap font-semibold">{item.prompt.stem}</p>
+          <ul className="mt-2 space-y-0.5">
+            {item.prompt.conditions.items.map((c) => <li key={c.no}><span className="text-ink-500">{copy.itemPrompt.conditionItem(c.no)}</span> {c.text}</li>)}
+            {item.prompt.conditions.length && <li><span className="text-ink-500">{copy.itemPrompt.length}</span> {item.prompt.conditions.length}</li>}
+            {item.prompt.conditions.format && <li><span className="text-ink-500">{copy.itemPrompt.format}</span> {item.prompt.conditions.format}</li>}
+            {item.prompt.conditions.overflow_rule && <li><span className="text-ink-500">{copy.itemPrompt.overflow}</span> {item.prompt.conditions.overflow_rule}</li>}
+          </ul>
+        </div>
+      )}
       {open && item.answer && (
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <div>

@@ -83,3 +83,69 @@ describe('QuizMatrix — 핵심어 일치 표시', () => {
     expect(html).toContain(copy.quizCell.aria('김하늘', 1, `${copy.quizCell.labels.O} · ${copy.quizCell.keywordMark}`))
   })
 })
+
+// 대표 2026-11-26: "최종 확인하는 과정에서 문항이 안 보여서 어떤 문제인지 기억하기 어렵다", "태블릿으로 수업하는 교사도 많을 텐데 학생이 쓴 답을
+// 보여 주는 방식이 좋지 않을까" — 쓴 답·AI 판정 이유는 칸의 title(마우스를 올려야 보임)에만 있었다. 표 아래에 문항별로 문제·조건·정답과
+// 학생마다 쓴 답(글자)·O/X 단추·판정 이유를 한 줄에 하나씩 보여 준다. 단추는 표의 칸과 같은 것(누르면 같은 액션).
+describe('QuizMatrix — 문항별 답 보기 (대표 2026-11-26)', () => {
+  const by = copy.byQuestion
+  const quizzes = [
+    { q: '금지를 나타낼 때 동사원형 앞에 쓰는 영어 표현을 쓰시오.', answer: 'must not / do not' },
+    { q: '자료 E에서 항목을 하나 골라 하면 안 되는 행동을 영어 한 문장으로 쓰시오.', condition: '주어로 시작하는 영어 한 문장으로 쓴다.', answer: 'You must not talk loudly.', answerIsExample: true },
+    { q: '사실 한 문장과 규칙 한 문장을 이어서 쓰시오.', answer: 'Hajun did not know the rules.' },
+  ]
+  const withText = [{ ...lessons[0], quizzes }, lessons[1]]
+  const r = (assignment_id: string, quiz_no: number, correct: boolean, response: string, extra: object = {}) => ({ assignment_id, lesson_no: 1, quiz_no, response, correct, source: 'student' as const, ...extra })
+  const rows = [
+    r('a1', 1, true, 'must not'),
+    r('a1', 2, true, 'You must not run here.', { ai_verdict: '부분' as const, ai_reason: '금지 문장이지만 고른 항목과 이어지지 않음' }),
+    r('a1', 3, true, 'Hajun is new. He should read the rules.', { match_kind: 'keyword' as const }),
+    r('a2', 1, false, 'dont'),
+    { assignment_id: 'a2', lesson_no: 1, quiz_no: 2, response: '', correct: true, source: 'teacher' as const },
+  ]
+  const html = () => render({ lessons: withText, responses: rows })
+  const section = (h: string) => h.split(`>${by.heading}<`)[1] ?? ''
+
+  it('문항마다 문제·조건(있을 때)·정답이 글자로 보인다 — 골라 쓰는 문항의 정답은 "예시"', () => {
+    const t = text(section(html()))
+    for (const [i, qz] of quizzes.entries()) { expect(t).toContain(`${by.quizNo(i + 1)} ${qz.q}`); expect(t).toContain(qz.answer) }
+    expect(t).toContain(`${by.condition} ${quizzes[1].condition}`)
+    expect(t.split(`${by.condition} `).length - 1).toBe(1)          // 조건이 없는 문항에는 조건 줄이 없다
+    expect(t).toContain(`${by.answerExample} ${quizzes[1].answer}`)
+    expect(t.split(by.answerExample).length - 1).toBe(1)
+    expect(t).toContain(`${by.answer} ${quizzes[0].answer}`)
+    expect(t).toContain(by.note)
+  })
+
+  it('학생이 쓴 답이 title 이 아니라 화면 글자로 보인다', () => {
+    const t = text(section(html()))
+    for (const x of ['must not', 'You must not run here.', 'Hajun is new. He should read the rules.', 'dont']) expect(t).toContain(`${by.response} ${x}`)
+  })
+
+  it('AI 판정 이유·핵심어 일치·종이로 푼 문제·답이 없는 칸도 글자로 알린다', () => {
+    const t = text(section(html()))
+    expect(t).toContain(by.aiReason('부분', '금지 문장이지만 고른 항목과 이어지지 않음'))
+    expect(t).toContain(copy.quizCell.needsCheck)
+    expect(t).toContain(by.keywordReason)
+    expect(t).toContain(copy.quizCell.teacherEntered)   // a2 의 2번: 원장이 넣은 칸
+    expect(t).toContain(by.noAnswer)                    // a2 의 3번: 줄이 없다
+  })
+
+  it('문항별 목록의 O/X 도 단추다 — 학생 × 문항마다 하나, 표의 칸과 같은 이름표', () => {
+    const s = section(html())
+    expect(s.split('aria-label="').length - 1).toBe(6)
+    expect(s).toContain(copy.quizCell.aria('김하늘', 2, `${copy.quizCell.labels.O} · ${copy.quizCell.needsCheck}`))
+    expect(s).toContain(copy.quizCell.aria('이바다', 1, copy.quizCell.labels.X))
+  })
+
+  it('아직 열지 않은 차시의 빈칸은 누를 수 없고 그 까닭을 적는다', () => {
+    const s = section(render({ lessons: withText, responses: rows, students: [students[0], { ...students[1], openLessons: 0 }] }))
+    expect(text(s)).toContain(copy.quizCell.notOpen)
+    const closed = s.split('<button').find((b) => b.includes(copy.quizCell.aria('이바다', 3, copy.quizCell.labels.empty)))!
+    expect(closed).toContain('disabled=""')
+  })
+
+  it('문항 글을 받지 못한 호출(옛 호출)에는 목록을 그리지 않는다', () => {
+    expect(render()).not.toContain(by.heading)
+  })
+})

@@ -14,6 +14,8 @@ import { overallFor, gradeFor } from '@/lib/classroom/scoring'
 import { itemLabels } from '@/lib/studio/assessment-structure'
 import { loadFinalizations } from '@/lib/classroom/quiz-entry'
 import { enrolledOnly } from '@/lib/students/withdraw'
+import { followsQuizRoles } from '@/lib/classroom/quiz'
+import { isOpenChoiceQuiz } from '@/lib/classroom/quiz-judge'
 import { app } from '@/content/site'
 import type { AssignmentRow, AnswerRow, GradingRow, QuizResponseRow } from '@/lib/classroom/types'
 
@@ -54,7 +56,16 @@ export default async function AssignmentSetPage({ params }: { params: Promise<{ 
   const quizRows = (quiz ?? []) as QuizResponseRow[]
   const gradingRows = (gradings ?? []) as GradingRow[]
   const items = snapshot.assessment?.items ?? []
-  const lessonsMeta = snapshot.lessons.map((l) => ({ no: l.no, quizCount: l.formative_check.quiz.length, types: l.formative_check.quiz.map((q) => q.type) }))
+  // 문항별 답 보기(대표 2026-11-26): 문제·조건·정답을 함께 넘긴다. 새 규칙(L-10)의 2·3번 가운데 학생이 스스로 골라 쓰는 문항은
+  // 적힌 정답이 예시다(학생 제출 때의 AI 판정과 같은 기준 — submitQuiz).
+  const lessonsMeta = snapshot.lessons.map((l) => {
+    const quiz = l.formative_check.quiz
+    const roles = followsQuizRoles(quiz)
+    return {
+      no: l.no, quizCount: quiz.length, types: quiz.map((q) => q.type),
+      quizzes: quiz.map((q, i) => ({ q: q.q, condition: q.condition ?? null, answer: q.answer, answerIsExample: roles && i >= 1 && isOpenChoiceQuiz(q.q) })),
+    }
+  })
   const students = rows.map((r) => ({ assignmentId: r.id, name: r.students?.profiles?.name ?? '', openLessons: r.open_lessons }))
 
   return (
@@ -111,7 +122,9 @@ export default async function AssignmentSetPage({ params }: { params: Promise<{ 
                     return <PaperScoreForm key={`paper-edit-${cardKey}`} assignmentId={r.id} itemNo={i + 1} label={label} points={it.points} rubric={rubric}
                       edit={{ gradingId: grading.id, points: rubric.map((c, k) => grading.final_criteria?.[k]?.points ?? 0), comment: grading.teacher_comment ?? '' }} />
                   }
-                  return <ReviewCard key={cardKey} item={{ itemNo: i + 1, label, points: it.points, answer: a, grading, prev }} />
+                  // 문항 보기(대표 2026-11-26): 문두와 조건 문장·분량·형식·초과 응답 — 동사·배점·분류 같은 나머지 칸은 넘기지 않는다
+                  const prompt = { stem: it.stem, conditions: { items: it.conditions.items.map((c) => ({ no: c.no, text: c.text })), length: it.conditions.length, format: it.conditions.format, overflow_rule: it.conditions.overflow_rule ?? null } }
+                  return <ReviewCard key={cardKey} item={{ itemNo: i + 1, label, points: it.points, answer: a, grading, prev, prompt }} />
                 })}
               </div>
             </section>

@@ -1189,6 +1189,29 @@ export const app = {
         keywordMark: '핵심어',
         keywordTitle: (response: string) => `학생이 쓴 답: ${response} — 핵심어가 모두 들어 있어 정답으로 봄`,
       },
+      // 문항별 답 보기(대표 2026-11-26): 표의 칸은 O/X 뿐이고 쓴 답은 마우스를 올려야 보였다 — 태블릿에서도 보이게 문항·정답과
+      // 학생마다 쓴 답·판정 이유를 글자로, 한 줄에 하나씩. 단추는 표의 칸과 같은 것이다.
+      byQuestion: {
+        heading: '문항별 답 보기',
+        note: '학생이 쓴 답을 보고 O/X 단추를 누르면 위 표와 똑같이 바뀝니다.',
+        quizNo: (n: number) => `${n}번`,
+        condition: '조건',
+        answer: '정답',
+        // 학생이 자료에서 스스로 골라 쓰는 문항(L-24): 적힌 정답은 여러 답 가운데 예시다
+        answerExample: '정답(예시)',
+        response: '쓴 답',
+        noAnswer: '아직 답이 없습니다.',
+        aiReason: (verdict: string, reason: string) => `AI 판정 ${verdict}: ${reason}`,
+        keywordReason: '핵심어가 모두 들어 있어 정답으로 봄',
+      },
+      // 검수 카드의 문항 보기(대표 2026-11-26): 학생 답안 위에 문두와 조건·분량·형식·초과 응답
+      itemPrompt: {
+        heading: '문항',
+        conditionItem: (no: number) => `조건 ${no}`,
+        length: '분량',
+        format: '형식',
+        overflow: '초과 응답',
+      },
       fillEmpty: '종이로 푼 학생 O 채우기',
       fillEmptyHint: '누르면 학생 목록이 나옵니다. 종이로 푼 학생만 골라 빈칸을 O 로 채우고, 그다음 틀린 칸만 눌러 X 로 바꾸세요.',
       fillEmptyAbsentHint: '결석한 학생과 이 차시를 아직 열지 않은 학생은 채우지 않습니다.',
