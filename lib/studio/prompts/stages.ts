@@ -140,13 +140,13 @@ const englishTaughtTask2 = (names: string[]) => ` 같은 학교급의 다른 영
 const englishTaughtReview2 = (names: string[]) => ` 후보가 같은 학교급의 다른 영어 세트에서 이미 가르치는 형식(${names.join(', ')})과 겹치면 other(S-영-11) — 이름이 달라도 같은 문법이면 겹친 것으로 본다.`
 const ENGLISH_FORMS_TASK: Partial<Record<Stage, string>> = {
   4: ' 영어 세트(S-영-12): 자료의 영어 글(안내문·설명글 등)에 위 목표 언어 형식을 쓴 문장을 형식마다 하나 이상 넣는다 — 차시가 그 문장으로 꼴·뜻·쓰임을 보여 준다(문법 설명을 자료에 적지는 않는다).',
-  3: ' 영어 세트는 위 목표 언어 형식을 가르친다(S-영-12): 형식마다 처음 가르치는 교수 차시를 정해 lessons[].language_focus에 그 이름을 글자 그대로 적고(한 차시에 새 형식은 하나; 뒤 차시에서 다시 쓰는 형식도 함께 적을 수 있다), 그 차시의 전개에서 꼴·뜻·쓰임을 자료의 문장으로 보여 주며 활동지에 그 형식으로 문장을 쓰는 과제를 넣는다. 퀴즈(S-영-10): 1번은 그 차시에 배우거나 다시 쓴 형식의 꼴이나 표현을 낱말·짧은 구로(문법 용어의 이름은 묻지 않는다), 2번은 배운 형식을 써서 자료에서 스스로 고른 내용을 영어 한 문장으로, 3번은 같은 뜻을 다른 꼴로 바꿔 쓰거나 두 문장을 이어 쓰게 한다 — 2·3번은 language_form에 써야 할 형식의 이름을 글자 그대로 적고 condition에도 그 이름을 밝히되 정답 문장에 들어갈 내용(품목 이름·수치)은 적지 않으며(형식의 이름에 든 기능어는 된다), partial_note에는 형식을 썼으나 꼴에 잘못이 있는 답의 모습을 적는다(형식을 쓰지 않은 답은 틀림). 표의 한 칸을 문장으로 옮기기만 하는 문항은 쓰지 않는다. 목표 언어 형식은 성취수준의 "어휘와 언어 형식을 활용하여"가 근거이므로 C-44의 성취기준 원문 밖의 개념으로 보지 않는다.',
+  3: ' 영어 세트는 위 목표 언어 형식을 가르친다(S-영-12): 형식마다 처음 가르치는 교수 차시를 정해 lessons[].language_focus에 그 이름을 글자 그대로 적고(한 차시에 새 형식은 하나; 뒤 차시에서 다시 쓰는 형식도 함께 적을 수 있다), 그 차시의 전개에서 꼴·뜻·쓰임을 자료의 문장으로 보여 주며 활동지에 그 형식으로 문장을 쓰는 과제를 넣는다. 퀴즈(S-영-10): 1번은 그 차시에 배우거나 다시 쓴 형식의 꼴이나 표현을 낱말·짧은 구로(문법 용어의 이름은 묻지 않는다), 2번은 배운 형식을 써서 자료에서 스스로 고른 내용을 영어 한 문장으로, 3번은 앞의 두 교수 차시에서는 같은 뜻을 다른 꼴로 바꿔 쓰거나 두 문장을 이어 쓰게 하고 셋째 교수 차시부터는 이어진 세 문장(자료에서 스스로 고른 사실 → 그 사실에서 나오는 규칙·제안·의견 → 그 까닭이나 기대되는 결과)을 쓰게 하며 condition에 문장의 차례와 문장을 잇는 말 하나를 밝힌다 — 2·3번은 language_form에 써야 할 형식의 이름을 글자 그대로 적고 condition에도 그 이름을 밝히되 정답 문장에 들어갈 내용(품목 이름·수치)은 적지 않으며(형식의 이름에 든 기능어는 된다), partial_note에는 형식을 썼으나 꼴에 잘못이 있는 답의 모습을 적는다(형식을 쓰지 않은 답은 틀림). 표의 한 칸을 문장으로 옮기기만 하는 문항은 쓰지 않는다. 목표 언어 형식은 성취수준의 "어휘와 언어 형식을 활용하여"가 근거이므로 C-44의 성취기준 원문 밖의 개념으로 보지 않는다.',
   5: ' 영어 세트(S-영-14): 두 문항의 언어 사용 채점 요소가 위 목표 언어 형식을 바르게 썼는지를 함께 보게 한다 — 그 요소의 척도 서술에 목표 형식의 이름을 넣고 높은 단계의 예시답안에 목표 형식을 쓴 문장을 넣는다. 문두·조건에는 형식의 이름을 적지 않되, 채점이 보는 형식마다 그 형식이 필요한 내용(견주기·까닭 밝히기·부탁하기 등)을 문두나 조건이 요구하게 한다 — 과제가 요구하지 않은 형식을 쓰지 않았다고 점수를 깎는 척도는 쓰지 않는다. 그 요소의 taught_in에는 그 형식을 가르친 차시(language_focus)를 적는다. 목표 언어 형식은 성취수준이 근거이므로 성취기준 원문 밖의 개념으로 보지 않는다(C-44).',
   6: ' 영어 세트(S-영-13): language_forms에 위 목표 언어 형식마다 name(위 이름 그대로)·form(꼴)·meaning(뜻과 쓰임, 한국어)·common_errors(학생이 자주 틀리는 모습 1~3개 — 틀린 예와 고친 예)를 적는다(비전공 원장이 읽고 학생 답을 볼 수 있게).',
 }
 const ENGLISH_FORMS_REVIEW: Partial<Record<Stage, string>> = {
   4: ' 영어 세트(S-영-12): 자료의 영어 글에 위 목표 언어 형식을 쓴 문장이 형식마다 하나 이상 있는지 — 없으면 coverage(S-영-12).',
-  3: ' 영어 세트의 목표 언어 형식(S-영-11): 위 형식마다 처음 가르치는 차시가 language_focus에 있고 그 차시의 전개·활동지가 실제로 그 형식을 가르치는지 — 없거나 이름만 있고 가르치지 않으면 level(S-영-12). 2·3번 퀴즈가 language_form의 형식을 실제로 쓰게 하는지, 표의 한 칸을 문장으로 옮기기만 하거나 문법 용어의 이름을 묻거나 조건이 정답 문장에 들어갈 내용(품목 이름·수치)을 적었으면 quiz(S-영-10). 목표 언어 형식은 성취수준이 근거이므로 성취기준 원문 밖의 개념으로 보지 않는다(fidelity로 짚지 않는다).',
+  3: ' 영어 세트의 목표 언어 형식(S-영-11): 위 형식마다 처음 가르치는 차시가 language_focus에 있고 그 차시의 전개·활동지가 실제로 그 형식을 가르치는지 — 없거나 이름만 있고 가르치지 않으면 level(S-영-12). 2·3번 퀴즈가 language_form의 형식을 실제로 쓰게 하는지, 표의 한 칸을 문장으로 옮기기만 하거나 문법 용어의 이름을 묻거나 조건이 정답 문장에 들어갈 내용(품목 이름·수치)을 적었으면 quiz(S-영-10). 셋째 교수 차시부터의 3번이 이어진 세 문장을 쓰게 하지 않거나 condition에 문장의 차례와 문장을 잇는 말이 없으면 quiz(S-영-10). 목표 언어 형식은 성취수준이 근거이므로 성취기준 원문 밖의 개념으로 보지 않는다(fidelity로 짚지 않는다).',
   5: ' 영어 세트(S-영-14): 언어 사용 채점 요소의 척도 서술이 위 목표 언어 형식을 말하지 않거나 높은 단계의 예시답안에 목표 형식을 쓴 문장이 없으면 rubric(S-영-14). 문두·조건이 형식의 이름을 적었으면 other, 채점이 보는 형식이 필요한 내용을 문두·조건이 요구하지 않으면 rubric(S-영-14). 목표 언어 형식을 채점 요소로 삼은 것은 성취수준이 근거이므로 fidelity로 짚지 않는다.',
   6: ' 영어 세트(S-영-13): language_forms에 위 목표 언어 형식이 빠졌거나 꼴·뜻이 틀렸거나 자주 틀리는 모습이 그 형식과 무관하면 other(S-영-13).',
 }
@@ -177,12 +177,30 @@ function englishFormsSentence(stage: Stage, ctx: Ctx, kind: 'task' | 'review'): 
   return (kind === 'task' ? ENGLISH_FORMS_TASK[stage] : ENGLISH_FORMS_REVIEW[stage]) ?? ''
 }
 
+// ── S-영-15(대표 2026-12-06 "영어는 writing 을 서논술형으로 — 이 방향으로 가자"): 영어 세트의 쓰기 단계 — 문장 → 이어진 문장 → 한 편의 글 ──
+// 목표 언어 형식을 정했든 아니든 영어 세트면 3·4·5단계에 붙인다. 다른 과목의 프롬프트는 글자 그대로다(tests/english-writing-ladder.test.ts).
+export const ENGLISH_WRITING_TASK: Partial<Record<Stage, string>> = {
+  3: ' 영어 세트의 쓰기 단계(S-영-15): 교수 차시가 한 문장 → 이어진 두세 문장 → 한 편의 글의 차례로 가게 짠다 — 앞쪽 교수 차시의 활동지에 모범 글을 뼈대의 부분으로 나누는 과제(도입 → 가운데 → 마무리, 부분마다 하는 일을 우리말 한 줄로) 하나, 가운데 교수 차시의 활동지에 목표 언어 형식의 잘못이 두세 군데 든 서너 문장짜리 영어 글을 통째로 고쳐 다시 쓰는 과제(flaw_check) 하나(대주제와 다른 장소의 글로, 무엇이 잘못인지는 expected에), 마지막 교수 차시의 앞 차시 활동지에 단원 평가의 글의 개요를 짜는 과제 하나를 두고, 마지막 교수 차시는 초안 → 고쳐 쓰기 → 완성본으로 간다. 세트에서 쓸 문장을 잇는 말(So·Because·Also·For example 등)을 한두 개 정해 전개에서 자료의 문장으로 보여 준다. 모범 글 자료는 4단계에서 만들 세트 자료로 materials_used에 적는다. 모범 글의 빈칸에 낱말만 바꿔 끼우는 과제와 고르기·짝짓기 꼴의 활동은 두지 않는다.',
+  4: ' 영어 세트의 쓰기 단계(S-영-15): 3단계 차시가 모범 글로 쓰기로 한 모범 글 자료 하나는 단원 평가의 글과 같은 뼈대(도입 → 가운데 → 마무리)를 갖춘 영어 한 문단으로 만든다 — 대주제와 다른 장소·대상의 글로 하고(뼈대와 표현만 빌리고 내용은 옮겨 쓸 수 없게), 3단계가 정한 문장을 잇는 말을 쓴 문장을 넣는다.',
+  5: ' 영어 세트의 쓰기 단계(S-영-15): 서술형은 3번 퀴즈와 같은 꼴의 이어진 세 문장으로 답하게 한다 — 문두가 문장의 차례(자료에서 읽어 낸 사실 → 규칙·제안·의견 → 그 까닭이나 기대되는 결과)를 밝히고, 구성 채점 요소가 문장 사이의 이음을 보며 그 요소의 taught_in에는 세 문장 퀴즈를 낸 차시를 적는다. 논술형은 뼈대(도입 → 가운데 → 마무리)를 갖춘 한 편의 글이다. 잇는 말은 문두·조건에 적지 않는다(S-영-14).',
+}
+export const ENGLISH_WRITING_REVIEW: Partial<Record<Stage, string>> = {
+  3: ' 영어 세트의 쓰기 단계(S-영-15): 문장을 이어 쓰는 일이 마지막 교수 차시에 처음 나오면 level(S-영-15). 활동지에 모범 글의 뼈대를 나누는 과제·서너 문장짜리 글을 고쳐 다시 쓰는 과제·개요를 짜는 과제가 없으면 coverage(S-영-15). 모범 글의 빈칸에 낱말만 바꿔 끼우는 과제나 고르기·짝짓기 꼴의 활동이 있으면 other(S-영-15).',
+  4: ' 영어 세트의 쓰기 단계(S-영-15): 모범 글 자료가 단원 평가의 글과 같은 뼈대(도입 → 가운데 → 마무리)의 한 문단이 아니면 coverage(S-영-15). 모범 글이 대주제와 같은 장소·대상을 다루어 그 문장을 옮겨 쓰면 퀴즈·평가의 답이 되면 other(S-영-15).',
+  5: ' 영어 세트의 쓰기 단계(S-영-15): 서술형이 이어진 세 문장을 요구하지 않거나 문두가 문장의 차례를 밝히지 않거나 문장 사이의 이음을 보는 채점 요소가 없으면 rubric(S-영-15). 문두·조건이 잇는 말을 적었으면 other.',
+}
+function englishWritingSentence(stage: Stage, ctx: Ctx, kind: 'task' | 'review'): string {
+  if (ctx.subject !== '영어') return ''
+  return (kind === 'task' ? ENGLISH_WRITING_TASK[stage] : ENGLISH_WRITING_REVIEW[stage]) ?? ''
+}
+
 function taskFor(stage: Stage, ctx: Ctx): string {
   let text = TASKS[stage]
   // 단원 블록은 과제 문장보다 앞(header 다음)에 붙으므로 "위 … 목록"(검토 2026-10-07). 1단계 출력에는 부적합 칸이 없어 "추천하지 않는다"로 말한다.
   if (stage === 1 && gradeStrict(ctx)) text = text.replace('학교급 적합성은 성취기준 코드로만 본다', '학교급 적합성은 성취기준 코드로 본다').replace(TASK1_BAND_SENTENCE, `수학·과학은 교과서 단원이 학년마다 정해져 있다 — 위 ${ctx.theme.grade}학년 단원 목록에 없는 성취기준은 추천하지 않는다(recommended에서 뺀다, C-44).`)
   text += c44Task(stage, ctx)
   text += englishFormsSentence(stage, ctx, 'task')
+  text += englishWritingSentence(stage, ctx, 'task')
   const from = SHARED_SENTENCE[stage]
   const to = ENGLISH_SHARED_SENTENCE[stage]
   if (!from || !to || !englishVersionMode(ctx)) return text
@@ -191,7 +209,7 @@ function taskFor(stage: Stage, ctx: Ctx): string {
 function reviewFocusFor(stage: Stage, ctx: Ctx): string {
   let text = REVIEW_FOCUS[stage]
   if (stage === 1 && gradeStrict(ctx)) text = text.replace('이 학교급의 성취기준인지만 본다', '이 학교급의 성취기준인지 본다').replace(REVIEW1_BAND_SENTENCE, `수학·과학은 학년 교과서 단원이 정해져 있다 — 위 ${ctx.theme.grade}학년 단원 목록에 없으면 grade_level(C-44).`)
-  return `${text}${C44_REVIEW[stage] ?? ''}${englishVersionMode(ctx) ? (ENGLISH_REVIEW_FOCUS[stage] ?? '') : ''}${englishFormsSentence(stage, ctx, 'review')}`
+  return `${text}${C44_REVIEW[stage] ?? ''}${englishVersionMode(ctx) ? (ENGLISH_REVIEW_FOCUS[stage] ?? '') : ''}${englishFormsSentence(stage, ctx, 'review')}${englishWritingSentence(stage, ctx, 'review')}`
 }
 
 /** 성취수준(A~E) 블록을 넣는 단계: 적합성 판단·재구성·차시(활동지 층)·문항(척도)·안내장(요소 문구). */

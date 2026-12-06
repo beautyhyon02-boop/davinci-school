@@ -50,6 +50,10 @@ export function QuizForm({ assignmentId, lessonNo, quiz, done }: { assignmentId:
                     className={`rounded-xl border px-4 py-3 text-left ${responses[i] === c ? 'border-mint-500 bg-mint-50' : 'border-ink-100'}`}>{c}</button>
                 ))}
               </div>
+            ) : q.condition?.trim() ? (
+              // 답 조건이 있는 문항은 구·문장(영어 3번은 이어진 세 문장, S-영-10 — 대표 2026-12-06)으로 답한다 — 태블릿에서도 쓴 글이 다 보이게 여러 줄 칸
+              <textarea value={responses[i]} onChange={(e) => setResponses((r) => r.map((x, j) => (j === i ? e.target.value : x)))}
+                rows={3} placeholder={copy.shortPlaceholder} className="mt-2 w-full rounded-xl border border-ink-300 px-4 py-3" />
             ) : (
               <input value={responses[i]} onChange={(e) => setResponses((r) => r.map((x, j) => (j === i ? e.target.value : x)))}
                 placeholder={copy.shortPlaceholder} className="mt-2 w-full rounded-xl border border-ink-300 px-4 py-3" />
