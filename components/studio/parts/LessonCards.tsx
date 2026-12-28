@@ -5,6 +5,7 @@ import { SHORT_MINUTES, ESSAY_MINUTES } from '@/lib/studio/structure-text'
 import { app } from '@/content/site'
 import { followsQuizRoles } from '@/lib/classroom/quiz'
 import { Answers, Aside, KV, LabeledLines, Lines, SectionTitle, SubLabel, arr } from './common'
+import { AttachedImages } from './AttachedImages'
 
 // 차시 카드 — 주제·목표·핵심질문·시간 배분·흐름(도입/전개 소단계 분/정리)·자료·준비물·활동지(기본/표준/도전)·퀴즈(문제·정답·해설)와
 // "교사용 지침" 칸(발문 대본의 예상 답·막힐 때, 지도상 유의점, 교사용 지침서의 그 차시 메모). 오너 규칙(2026-09-26): 제작소 3단계 탭은
@@ -271,14 +272,7 @@ export function LessonCard({ l, showAnswers, open, guideNotes = [] }: { l: Lesso
 
       <WorksheetView tasks={tasks} selfCheck={selfCheck} selfCheckList={selfCheckList} />
 
-      {images.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {images.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt={c.imagesAlt(l.no, i + 1)} className="h-24 w-24 rounded-lg object-cover" />
-          ))}
-        </div>
-      )}
+      <AttachedImages images={images} alts={images.map((_, i) => c.imagesAlt(l.no, i + 1))} className="mt-3" />
 
       <QuizView quiz={quiz} showAnswers={showAnswers} />
 

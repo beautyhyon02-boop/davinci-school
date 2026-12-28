@@ -162,7 +162,8 @@ body { @apply antialiased; }
 .book .book-chart { margin: 2mm auto 0; max-width: 120mm; }
 .book .book-chart:empty { display: none; }
 .book .book-images { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 2mm; }
-.book .book-images img { width: 45mm; height: 45mm; object-fit: cover; border: 1px solid #cfd4dd; border-radius: 1.5mm; }
+/* 그림은 자르지 않고 통째로, 한 줄에 두 장(본문 폭의 절반씩) — 눈금·글자를 읽어야 하는 그림이 있다(대표 2026-12-28) */
+.book .book-images img { width: calc(50% - 1mm); height: auto; object-fit: contain; border: 1px solid #cfd4dd; border-radius: 1.5mm; }
 .book .book-item { margin-top: 6mm; }
 .book .book-item-head { font-size: 11pt; }
 .book .book-stem { margin-top: 1mm; font-size: 11.5pt; font-weight: 700; line-height: 1.6; }

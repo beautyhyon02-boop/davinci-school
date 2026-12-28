@@ -9,6 +9,7 @@ import { itemMaterialLabels } from '@/lib/studio/item-materials'
 import type { Material as MaterialSchema } from '@/lib/studio/schemas'
 import { app } from '@/content/site'
 import { arr } from './common'
+import { AttachedImages } from './AttachedImages'
 
 // 자료 전체 보기 — 제목(출처 표기 낱말 정리)·본문·표 전체(행을 자르지 않음)·자동 그래프·첨부 이미지.
 // 원장 패키지 화면(PackageView)·학생 차시 패널(MaterialsSection)·제작소 4단계 탭이 같은 모양을 쓴다(오너 규칙 2026-09-26:
@@ -97,14 +98,7 @@ export function MaterialBody({ material: m }: { material: MaterialLike }) {
       {m.body && <p className="mt-1 whitespace-pre-wrap text-sm">{m.body}</p>}
       <MaterialTable material={m} />
       <MaterialChart material={m} />
-      {images.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2">
-          {images.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt={copy.materials.imagesAlt(m.title, i + 1)} className="h-24 w-24 rounded-lg object-cover" />
-          ))}
-        </div>
-      )}
+      <AttachedImages images={images} alts={images.map((_, i) => copy.materials.imagesAlt(m.title, i + 1))} />
     </>
   )
 }
