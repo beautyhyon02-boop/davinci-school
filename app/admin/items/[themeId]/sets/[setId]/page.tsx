@@ -132,8 +132,8 @@ export default async function SetWizardPage({ params }: { params: Promise<{ them
                 />
                 <div className="no-print flex flex-wrap items-center gap-2">
                   <PrintButton label={app.packageView.print.button} sheet="questions" />
-                  {/* 제본용 교재(설계 2026-10-01): 게시 판 기준, 게시 판이 없으면 초안 미리보기 표시 — 인쇄 전용 쪽을 새 탭으로 */}
-                  <BookButtons base={`/admin/items/${themeId}/sets/${setId}`} />
+                  {/* 제본용 교재(설계 2026-10-01): 게시 판 기준, 게시 판이 없으면 초안 미리보기 표시. 게시 판이 있으면 새 판 초안 단추도 낸다(2026-12-31) — 인쇄 전용 쪽을 새 탭으로 */}
+                  <BookButtons base={`/admin/items/${themeId}/sets/${setId}`} draftToo={!!lastVersion} />
                 </div>
               </div>
               <PackageView snapshot={draftSnapshot} mode="admin" showAnswers />

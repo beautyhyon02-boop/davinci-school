@@ -1706,7 +1706,8 @@ export const app = {
   // 세트 화면(원장 문항·본사 세트)의 두 단추 → 인쇄 전용 쪽(/…/book/student·/…/book/teacher) → 브라우저 인쇄. 학생·학부모에게는 보이지 않는다.
   // 자료 라벨(<자료 n>)·평가 요소 줄·퀴즈 유형·분량/형식 같은 문구는 packageView 의 키를 그대로 쓴다(문제지와 같은 말).
   book: {
-    buttons: { student: '학생용 교재 인쇄', teacher: '교사용 지도서 인쇄' },
+    // studentDraft·teacherDraft(2026-12-31): 본사 세트 화면에만 — 게시 판이 있는 세트를 다시 만들 때 게시 전의 새 판을 인쇄 전용 쪽으로 본다
+    buttons: { student: '학생용 교재 인쇄', teacher: '교사용 지도서 인쇄', studentDraft: '새 판 초안 · 학생용 교재', teacherDraft: '새 판 초안 · 교사용 지도서' },
     print: '인쇄',
     close: '닫기',
     draftMark: '초안 미리보기',

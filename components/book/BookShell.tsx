@@ -29,12 +29,21 @@ export function BookShell({ kind, backHref, children }: { kind: BookKind; backHr
 
 const linkCls = 'inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition bg-transparent text-ink-700 hover:bg-ink-100'
 
-/** 세트 화면의 두 단추 [학생용 교재 인쇄] [교사용 지도서 인쇄] — 새 탭으로 인쇄 전용 쪽을 연다. 원장 문항 화면·본사 세트 화면이 같이 쓴다. */
-export function BookButtons({ base }: { base: string }) {
+/**
+ * 세트 화면의 두 단추 [학생용 교재 인쇄] [교사용 지도서 인쇄] — 새 탭으로 인쇄 전용 쪽을 연다. 원장 문항 화면·본사 세트 화면이 같이 쓴다.
+ * draftToo(본사 세트 화면만, 게시 판이 있을 때): 게시 전의 새 판을 보는 단추 둘을 더 낸다(`?draft=1`, lib/book/source.ts).
+ */
+export function BookButtons({ base, draftToo = false }: { base: string; draftToo?: boolean }) {
   return (
     <>
       <Link href={`${base}/book/student`} target="_blank" rel="noopener" className={linkCls}>{copy.buttons.student}</Link>
       <Link href={`${base}/book/teacher`} target="_blank" rel="noopener" className={linkCls}>{copy.buttons.teacher}</Link>
+      {draftToo && (
+        <>
+          <Link href={`${base}/book/student?draft=1`} target="_blank" rel="noopener" className={linkCls}>{copy.buttons.studentDraft}</Link>
+          <Link href={`${base}/book/teacher?draft=1`} target="_blank" rel="noopener" className={linkCls}>{copy.buttons.teacherDraft}</Link>
+        </>
+      )}
     </>
   )
 }
