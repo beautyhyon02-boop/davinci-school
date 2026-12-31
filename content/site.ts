@@ -633,6 +633,7 @@ export const app = {
           'items[].rubric.criteria[].name': (ix: number[]) => `채점 요소 ${nth(ix[1])} 이름`,
           'items[].rubric.criteria[].competency': (ix: number[]) => `채점 요소 ${nth(ix[1])} 역량`,
           'items[].rubric.criteria[].scale[].descriptor': (ix: number[], p: FieldParent) => `채점 요소 ${nth(ix[1])} · ${String(p.points ?? '')}점 기준`,
+          'items[].rubric.criteria[].scale[].example': (ix: number[], p: FieldParent) => `채점 요소 ${nth(ix[1])} · ${String(p.points ?? '')}점 예시`,
           'items[].rubric.holistic.상': () => '총체적 기준 상',
           'items[].rubric.holistic.중': () => '총체적 기준 중',
           'items[].rubric.holistic.하': () => '총체적 기준 하',

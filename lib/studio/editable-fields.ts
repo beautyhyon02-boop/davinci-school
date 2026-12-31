@@ -79,6 +79,9 @@ export const EDITABLE_FIELDS: Record<EditableStage, FieldSpec[]> = {
     line('items[].rubric.criteria[].name'),
     pick('items[].rubric.criteria[].competency', COMPETENCIES),
     text('items[].rubric.criteria[].scale[].descriptor'),
+    // 채점 기준표의 예시 문장(2026-12-31) — 교사용 지도서에 그대로 인쇄된다. 기준 문장만 고치면 예시가 어긋나므로 칸으로 둔다.
+    // 예시가 없는(null) 단계에서는 칸이 되지 않는다(새로 붙이려면 JSON 편집)
+    text('items[].rubric.criteria[].scale[].example'),
     text('items[].rubric.holistic.상'),
     text('items[].rubric.holistic.중'),
     text('items[].rubric.holistic.하'),

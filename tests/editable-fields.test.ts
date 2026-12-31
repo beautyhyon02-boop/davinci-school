@@ -17,8 +17,8 @@ const tweak = (v: string) => (v.length >= 4 ? `고침${v.slice(2)}` : v === '고
 const ENGLISH_ONLY = (pattern: string) => pattern.startsWith('translations.')
 /** 영어 세트의 목표 문법 칸(S-영-10·13, 2026-11-14) — 한국어 시연 fixture 에는 없다(tests/language-forms.test.ts 가 따로 본다). */
 const LANGUAGE_FORM_ONLY = (pattern: string) => pattern.startsWith('language_forms[]') || pattern.endsWith('.language_form')
-/** 없을 수 있는(null) 칸 — 초과 응답 규칙(C-08)은 과학 시연 fixture 의 두 문항 모두 null 이다(아래 helpers 가 따로 본다). */
-const NULLABLE_ONLY = (pattern: string) => pattern === 'items[].conditions.overflow_rule'
+/** 없을 수 있는(null) 칸 — 초과 응답 규칙(C-08)은 과학 시연 fixture 의 두 문항 모두 null 이고, 채점 기준표의 예시 문장은 두 시연 fixture 모두 null 이다(아래 helpers 가 따로 본다). */
+const NULLABLE_ONLY = (pattern: string) => pattern === 'items[].conditions.overflow_rule' || pattern === 'items[].rubric.criteria[].scale[].example'
 /** 고르기 칸(역량 꼬리표)은 글을 고치지 않고 다른 값을 고른다. */
 const tweakField = (f: { value: string; options?: readonly string[] }) => (f.options ? f.options.find((o) => o !== f.value)! : tweak(f.value))
 
@@ -170,6 +170,30 @@ describe('helpers', () => {
     expect(next.items[0].conditions.overflow_rule).toBeNull()
     expect(validateEdited(5, next, fields)).toBeNull()
     expect(expandFields(5, fx('stage5-generate-과학')).some((f) => f.pattern === PATTERN)).toBe(false)
+  })
+
+  // 채점 기준표의 예시 문장(scale[].example — 2026-12-31): 교사용 지도서에 그대로 인쇄되는데 칸이 아니어서, 기준 문장만 고치면 예시가
+  // 어긋난 채 남았다(도서관 수학 v2 논술형 '가장 적은 까닭'). 예시가 없는(null) 단계에서는 칸이 되지 않는다
+  it('stage 5: a rubric step example is a field where it is a sentence (with a label), right after its descriptor; a null example gets no field', () => {
+    const PATTERN = 'items[].rubric.criteria[].scale[].example'
+    const plain = fx('stage5-generate')
+    expect(expandFields(5, plain).some((f) => f.pattern === PATTERN)).toBe(false)
+    const s5 = fx('stage5-generate')
+    const step = s5.items[1].rubric.criteria[2].scale[4]
+    step.example = "'컵이 더 비싸므로 컵을 가장 적게 살 때 값이 가장 적다.'"
+    const fields = expandFields(5, s5)
+    const examples = fields.filter((f) => f.pattern === PATTERN)
+    expect(examples.map((f) => f.id)).toEqual(['items.1.rubric.criteria.2.scale.4.example'])
+    expect(examples[0].value).toBe(step.example)
+    expect(examples[0].group.key).toBe('items.1')
+    expect(copy.labels[PATTERN]([1, 2, 4], examples[0].parent)).toBe(`채점 요소 3 · ${step.points}점 예시`)
+    const ids = fields.map((f) => f.id)
+    expect(ids.indexOf('items.1.rubric.criteria.2.scale.4.example')).toBe(ids.indexOf('items.1.rubric.criteria.2.scale.4.descriptor') + 1)
+    const next = applyFieldEdits(s5, fields, { [examples[0].id]: "'컵이 한 개 늘 때마다 값이 늘므로 컵이 가장 적을 때 값이 가장 적다.'" })
+    expect(next.items[1].rubric.criteria[2].scale[4].example).toBe("'컵이 한 개 늘 때마다 값이 늘므로 컵이 가장 적을 때 값이 가장 적다.'")
+    expect(next.items[1].rubric.criteria[2].scale[3].example).toBeNull()
+    expect(next.items[1].rubric.criteria[2].scale[4].descriptor).toBe(step.descriptor)
+    expect(validateEdited(5, next, fields)).toBeNull()
   })
 
   it('validateEdited points at the field whose sentence broke the schema', () => {
