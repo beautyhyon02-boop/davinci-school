@@ -20,7 +20,7 @@ function Cover({ plan, draft }: { plan: BookPlan; draft: boolean }) {
   return (
     <Section section={section} className="book-cover">
       <div>
-        <p className="book-faint">{copy.cover.academy} · <span data-book-teacher-mark className="font-bold">{copy.cover.teacherMark}</span> · {copy.kindTitle.teacher}{draft && <> · <span data-book-draft>{copy.draftMark}</span></>}</p>
+        <p className="book-faint">{copy.cover.academy} · <span data-book-teacher-mark className="font-bold">{copy.kindTitle.teacher}</span>{draft && <> · <span data-book-draft>{copy.draftMark}</span></>}</p>
         <p className="book-cover-meta">{copy.cover.subjectLine(c.level, c.grade, c.subject)}</p>
         <h1 className="book-cover-title">{c.title}</h1>
         {c.setTitle && c.setTitle !== c.title && <p className="book-cover-sub">{c.setTitle}</p>}

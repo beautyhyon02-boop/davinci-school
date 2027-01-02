@@ -1716,7 +1716,6 @@ export const app = {
     // 쪽 번호는 브라우저가 인쇄할 때 아래 가운데에 매긴다(app/globals.css @page book) — 화면에는 이 한 줄만
     pageNumbersNote: '쪽 번호는 인쇄할 때 브라우저가 아래 가운데에 매깁니다.',
     cover: {
-      teacherMark: '교사용',
       subjectLine: (level: string, grade: number | null, subject: string) => `${levelGradeLong(level, grade)} · ${subject}`,
       versionLine: (v: number) => `${v}판`,
       fields: { grade: '학년', klass: '반', number: '번호', name: '이름' },

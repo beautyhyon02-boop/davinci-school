@@ -136,7 +136,9 @@ describe.each(['수학', '과학'] as const)('TeacherBook (%s)', (subject) => {
   it('root is data-book="teacher"; sections run cover(교사용) → toc → plan → lessons → assessment → guide → notice', () => {
     expect(html.startsWith('<article data-book="teacher"')).toBe(true)
     expect(sectionIds(html)).toEqual(['cover', 'toc', 'plan', ...teaching.map((l) => `lesson-${l.no}`), 'assessment', 'guide', 'notice'])
-    expect(section(html, 'cover')).toContain(`data-book-teacher-mark="true" class="font-bold">${copy.cover.teacherMark}`)
+    // 표지의 굵은 표시는 책 이름 한 번만 — 「교사용 · 교사용 지도서」처럼 '교사용'이 두 번 나오지 않는다(레드팀 2027-01-02)
+    expect(section(html, 'cover')).toContain(`data-book-teacher-mark="true" class="font-bold">${copy.kindTitle.teacher}<`)
+    expect(text(section(html, 'cover')).split('교사용').length - 1).toBe(1)
     expect(t).not.toMatch(/undefined|NaN|\[object Object\]/)
     expect(teacher(snap, true)).toContain('data-book-draft')
   })
